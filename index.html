@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghibli World — Ghibliteca</title>
+  <link rel="preconnect" href="https://ghibliapi.vercel.app">
+  <link rel="preconnect" href="https://www.ghibli.jp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Ghibli World inicio"><span class="brand-mark">✦</span> GHIBLI
+      <span>WORLD</span></a>
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="#coleccion">Ghibliteca</a>
+      <a href="#acerca">Acerca de</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <section class="hero" id="inicio">
+
+      <div class="hero-content">
+        <p class="eyebrow">UN UNIVERSO DE HISTORIAS</p>
+        <h1>Donde la magia<br>vive en lo cotidiano.</h1>
+        <p class="hero-copy">Un pequeño viaje por mundos extraordinarios, personajes inolvidables y películas que se
+          sienten como un abrazo.</p>
+        <a class="button hero-button" href="#coleccion">Descubrir películas</a>
+      </div>
+    </section>
+
+
+    <section class="collection section" id="coleccion">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">GHIBLITECA</p>
+          <h2>Historias para <em>soñar.</em></h2>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" class="input" type="search"
+            placeholder="Buscar título o director…" aria-label="Buscar película"></div>
+        <div class="sort-wrap"><label for="sortSelect">Ordenar</label><select id="sortSelect">
+            <option value="default">Original</option>
+            <option value="title">Título A–Z</option>
+            <option value="year">Año (más reciente)</option>
+            <option value="score">Puntuación</option>
+          </select></div>
+      </div>
+      <div id="status" class="status" role="status">Cargando películas…</div>
+      <div id="filmGrid" class="film-grid"></div>
+      <div class="load-more-wrap"><button id="loadMore" class="button load-more" hidden>Mostrar más películas</button></div>
+    </section>
+
+
+    <section class="about section" id="acerca">
+      <div class="about-stamp">GHIBLI<br><small>FILM ARCHIVE</small></div>
+      <div>
+        <p class="eyebrow">UN LUGAR PARA DESCUBRIR</p>
+        <h2>Un poco de magia,<br><em>todos los días.</em></h2>
+        <p class="about-copy">Ghibli World es una filmoteca inspirada en la sensibilidad, imaginación y belleza de la
+          animación japonesa. Explora las películas, conoce sus detalles y encuentra tu próxima historia favorita.</p>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer"><a class="brand" href="#inicio">✦ GHIBLI WORLD</a>
+    <p>Maritza Arellano · Datos cinematográficos de Ghibli API · fotogramas de referencia externos
+    </p><a href="#inicio" class="back-top">Volver arriba ↑</a>
+  </footer>
+
+  <div id="filmModal" class="modal" aria-hidden="true">
+    <div class="modal-background"></div>
+    <div class="modal-card film-modal"><button id="closeModal" class="modal-close" aria-label="Cerrar detalle"></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>
